@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>サッカー選手ポジション検索</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #e8f5e9; /* 芝生をイメージした薄い緑 */
+            color: #333;
+        }
+        header {
+            background-color: #2e7d32; /* サッカーフィールドの濃い緑 */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .search-area {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #a5d6a7;
+            border-radius: 8px;
+            outline: none;
+        }
+        input[type="text"]:focus {
+            border-color: #2e7d32;
+        }
+        button.search-btn {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button.search-btn:active {
+            background-color: #1b5e20;
+        }
+        .result-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .position-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .position-result {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        .error-message {
+            color: #d32f2f;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>ポジション検索アプリ</header>
+
+    <div class="container">
+        <p>選手の名前を入力してください</p>
+        <div class="search-area">
+            <input type="text" id="playerNameInput" placeholder="例: メッシ, 三笘薫" autocomplete="off">
+            <button class="search-btn" id="searchBtn">検索</button>
+        </div>
+
+        <div class="result-box" id="resultBox">
+            <div class="position-label">ポジション</div>
+            <div class="position-result" id="positionResult">---</div>
+        </div>
+    </div>
+
+    <script>
+        // 選手の簡易データベース（名前とポジションの辞書）
+        const playerDatabase = {
+            "メッシ": "フォワード (FW)",
+            "三笘薫": "ミッドフィルダー (MF)",
+            "遠藤航": "ミッドフィルダー (MF)",
+            "冨安健洋": "ディフェンダー (DF)",
+            "ノイアー": "ゴールキーパー (GK)",
+            "エムバペ": "フォワード (FW)",
+            "久保建英": "ミッドフィルダー (MF)",
+            "鈴木彩艶": "ゴールキーパー (GK)"
+        };
+
+        const inputField = document.getElementById('playerNameInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const positionResult = document.getElementById('positionResult');
+        const resultBox = document.getElementById('resultBox');
+
+        // 検索処理を行う関数
+        function searchPlayer() {
+            // 入力された文字の前後の空白を消去
+            const playerName = inputField.value.trim();
+
+            if (playerName === "") {
+                positionResult.innerHTML = '<span class="error-message">名前を入力してください</span>';
+                return;
+            }
+
+            // データベース（辞書）の中に名前があるかチェック
+            if (playerDatabase[playerName]) {
+                // 見つかった場合はポジションを表示
+                positionResult.textContent = playerDatabase[playerName];
+                positionResult.style.color = "#2e7d32"; // 緑色に戻す
+            } else {
+                // 見つからなかった場合
+                positionResult.innerHTML = '<span class="error-message">登録されていません</span>';
+            }
+        }
+
+        // ボタンが押されたとき
+        searchBtn.addEventListener('click', searchPlayer);
+
+        // スマホの「確定」やPCの「Enter」キーが押されたとき
+        inputField.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchPlayer();
+            }
+        });
+    </script>
+</body>
+</html>
